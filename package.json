@@ -1,0 +1,155 @@
+{
+  "name": "ai-dev-team-manager",
+  "displayName": "AI Dev Team Manager",
+  "description": "Split project prompts into agent tasks (Frontend, Backend, Security, QA) and orchestrate sequential execution with Cursor.",
+  "version": "0.1.1",
+  "publisher": "raphael",
+  "author": {
+    "name": "Raphael"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/raphael-nibishaka/ai-dev-team-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/raphael-nibishaka/ai-dev-team-manager/issues"
+  },
+  "homepage": "https://github.com/raphael-nibishaka/ai-dev-team-manager#readme",
+  "keywords": [
+    "cursor",
+    "ai",
+    "team",
+    "prompt",
+    "workflow",
+    "frontend",
+    "backend",
+    "security",
+    "qa"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:aiDevTeamManager.teamView",
+    "onCommand:aiDevTeamManager.startWorkflow",
+    "onCommand:aiDevTeamManager.openWorkflowFolder",
+    "onCommand:aiDevTeamManager.runCurrentAgent",
+    "onCommand:aiDevTeamManager.runNextAgent",
+    "onCommand:aiDevTeamManager.markAgentDone",
+    "onCommand:aiDevTeamManager.resetWorkflow",
+    "onCommand:aiDevTeamManager.refreshTeamView",
+    "onCommand:aiDevTeamManager.openAgentPrompt",
+    "onCommand:aiDevTeamManager.openCursorWorkflowGuide"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiDevTeamManager.startWorkflow",
+        "title": "AI Dev Team: Start AI Dev Team",
+        "category": "AI Dev Team"
+      },
+      {
+        "command": "aiDevTeamManager.openWorkflowFolder",
+        "title": "AI Dev Team: Open Team Output Folder",
+        "category": "AI Dev Team"
+      },
+      {
+        "command": "aiDevTeamManager.openCursorWorkflowGuide",
+        "title": "AI Dev Team: Open Cursor Multi-Agent Guide",
+        "category": "AI Dev Team"
+      },
+      {
+        "command": "aiDevTeamManager.runCurrentAgent",
+        "title": "AI Dev Team: Run Current Agent (copy prompt)",
+        "category": "AI Dev Team"
+      },
+      {
+        "command": "aiDevTeamManager.runNextAgent",
+        "title": "AI Dev Team: Run Next Agent (copy prompt)",
+        "category": "AI Dev Team"
+      },
+      {
+        "command": "aiDevTeamManager.markAgentDone",
+        "title": "AI Dev Team: Mark Selected Agent Done",
+        "category": "AI Dev Team"
+      },
+      {
+        "command": "aiDevTeamManager.resetWorkflow",
+        "title": "AI Dev Team: Reset Workflow",
+        "category": "AI Dev Team"
+      },
+      {
+        "command": "aiDevTeamManager.refreshTeamView",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "aiDevTeamManager.openAgentPrompt",
+        "title": "AI Dev Team: Open Agent Prompt",
+        "category": "AI Dev Team"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "aiDevTeamManager.teamView",
+          "name": "AI Dev Team",
+          "when": "true"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "aiDevTeamManager.refreshTeamView",
+          "when": "view == aiDevTeamManager.teamView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "aiDevTeamManager.runCurrentAgent",
+          "when": "view == aiDevTeamManager.teamView && viewItem =~ /^agent-/",
+          "group": "inline@1"
+        },
+        {
+          "command": "aiDevTeamManager.markAgentDone",
+          "when": "view == aiDevTeamManager.teamView && viewItem =~ /^agent-/",
+          "group": "inline@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Dev Team Manager",
+      "properties": {
+        "aiDevTeamManager.outputSubfolder": {
+          "type": "string",
+          "default": ".ai-dev-team",
+          "description": "Workspace folder (relative) where workflow JSON and agent prompt files are written."
+        },
+        "aiDevTeamManager.postCopyCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Optional VS Code/Cursor command ID to run after copying an agent prompt to the clipboard (e.g. a chat or composer command if your editor exposes one)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "node-fetch": "^3.3.2",
+    "typescript": "^5.3.3"
+  }
+}

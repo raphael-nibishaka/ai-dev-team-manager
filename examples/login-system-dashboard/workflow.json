@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "projectPrompt": "Login system with dashboard: users sign in (email + password), maintain a session, and land on a dashboard with a simple sidebar and logout.",
+  "createdAt": "2026-04-05T12:00:00.000Z",
+  "sequentialIndex": 0,
+  "agents": [
+    {
+      "id": "frontend",
+      "label": "Frontend",
+      "status": "ready",
+      "promptFileRelative": ".ai-dev-team/prompts/frontend.md"
+    },
+    {
+      "id": "backend",
+      "label": "Backend",
+      "status": "ready",
+      "promptFileRelative": ".ai-dev-team/prompts/backend.md"
+    },
+    {
+      "id": "security",
+      "label": "Security",
+      "status": "ready",
+      "promptFileRelative": ".ai-dev-team/prompts/security.md"
+    },
+    {
+      "id": "qa",
+      "label": "QA",
+      "status": "ready",
+      "promptFileRelative": ".ai-dev-team/prompts/qa.md"
+    }
+  ]
+}

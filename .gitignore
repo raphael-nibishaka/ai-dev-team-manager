@@ -1,0 +1,14 @@
+out
+node_modules
+*.vsix
+.DS_Store
+
+# Cursor / local IDE (never ship this to GitHub)
+.cursor/
+**/.cursor/
+
+# Agent / automation logs sometimes dropped in workspace — exclude if present
+agent-transcripts/
+**/agent-transcripts/
+*.agent.log
+config.bat
